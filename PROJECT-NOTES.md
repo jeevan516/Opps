@@ -1,6 +1,6 @@
 # Clean Code, OOP & Pydantic: project notes
 
-_Last updated: 23 Nov 2026_
+_Last updated: 22 Dec 2026_
 
 ## Project
 **Clean Code, OOP & Pydantic.** Hard-to-read Python is costly to maintain. The goal was to
@@ -65,3 +65,4 @@ and validated data models, without changing what the code does.
 - 15 Nov 2026: executed all 4 notebooks in place (same nbconvert command as CI) so outputs are saved in the repo; results added above.
 - 16 Nov 2026: presentation deck added: presentation/clean-code-oop-pydantic.pptx (9 slides).
 - 23 Nov 2026: closed all 18 `@TODO` exercise markers (renamed to `Done:`), re-executed the 4 notebooks, added `exercises/` package, pytest suite (18 passed) and `.warden.yml`.
+- 22 Dec 2026: changes since the last notes update: Portainer stack: default paths in Docker Desktop form (/run/desktop/mnt/host/c/Projects); Portainer stack: never pull the locally built image (Portainer's re-pull failed with 'pull access denied'); Portainer stack: PROJECTS_DIR defaults to C:/Projects, so the stack deploys without setting it; Add Portainer stack for JupyterLab; +1 more.
