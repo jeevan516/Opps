@@ -107,6 +107,14 @@ Then open a notebook and select the Python environment created by `uv sync` as t
 > $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
 > ```
 
+## Run the Tests
+
+`tests/` holds unit tests for the refactored code in `exercises/` and a smoke test that runs every notebook:
+
+```bash
+uv run pytest -q
+```
+
 ## Run With Docker
 
 Docker Compose can run JupyterLab and check the notebooks without installing Python locally.

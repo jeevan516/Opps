@@ -46,3 +46,25 @@ jobs:
           --ExecutePreprocessor.kernel_name=python3
           --output-dir "$RUNNER_TEMP/executed"
           "${{ matrix.notebook }}"
+
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v8.1.0
+        with:
+          enable-cache: true
+
+      - name: Install Python
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # Unit tests for exercises/ plus a notebook smoke run.
+      - name: Run pytest
+        run: uv run pytest -q
