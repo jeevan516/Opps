@@ -26,7 +26,7 @@ def multiply_column_by_10(df: pd.DataFrame, column_name: str) -> pd.DataFrame:
 
 
 def create_micro_brewery(name: str = "Hipster Brew Co.") -> str:
-    slug = hashlib.sha1(name.encode()).hexdigest()
+    slug = hashlib.sha1(name.encode(), usedforsecurity=False).hexdigest()  # a slug, not a secret
     return f"Microbrewery(name='{name}', slug='{slug}')"
 
 

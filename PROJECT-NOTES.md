@@ -1,6 +1,6 @@
 # Clean Code, OOP & Pydantic: project notes
 
-_Last updated: 22 Dec 2026_
+_Last updated: 23 Dec 2026_
 
 ## Project
 **Clean Code, OOP & Pydantic.** Hard-to-read Python is costly to maintain. The goal was to
@@ -32,7 +32,7 @@ and validated data models, without changing what the code does.
 8. **Tests:** the solved Pydantic models and refactored functions are mirrored in an importable
    `exercises/` package (`models.py`, `functions.py`); `tests/` holds pytest unit tests for them plus a
    smoke test that executes all four notebooks with nbclient. `.warden.yml` records the test command:
-   `uv run --with pytest --with nbclient --with ipykernel pytest -q`.
+   `uv run pytest -q` (pytest, nbclient and nbformat are now in the dev group).
 
 ## Results
 | Check | Result |
@@ -50,11 +50,13 @@ and validated data models, without changing what the code does.
 
 ## Future engineering
 - Make the notebooks import from the `exercises/` package instead of repeating the code, so there is one copy; add `BankAccount` (notebook 03) to it with tests.
-- Run the pytest suite in the GitHub Actions workflow (today CI only executes the notebooks).
 - Fix `random_state` on the decision tree and random forest in notebook 02 so accuracies are reproducible.
 - Add a linter and formatter (ruff) to CI so style rules are checked, not only that cells run.
 - Add type checking (mypy or ty) now that the refactored code has type hints.
 - Apply the same refactoring steps to a larger, real notebook (done later in the King County project).
+- Turn the `Person` and `BannerConfig` Pydantic models into a small FastAPI service (`/people`, `/banner`)
+  so the validation rules can be tried over HTTP.
+- Read `data/loans.csv` through a Pydantic model (row-level validation report) as a data-quality step.
 
 ## Update log
 - 19 Oct 2026: repository created from the course template.
@@ -66,3 +68,4 @@ and validated data models, without changing what the code does.
 - 16 Nov 2026: presentation deck added: presentation/clean-code-oop-pydantic.pptx (9 slides).
 - 23 Nov 2026: closed all 18 `@TODO` exercise markers (renamed to `Done:`), re-executed the 4 notebooks, added `exercises/` package, pytest suite (18 passed) and `.warden.yml`.
 - 22 Dec 2026: changes since the last notes update: Portainer stack: default paths in Docker Desktop form (/run/desktop/mnt/host/c/Projects); Portainer stack: never pull the locally built image (Portainer's re-pull failed with 'pull access denied'); Portainer stack: PROJECTS_DIR defaults to C:/Projects, so the stack deploys without setting it; Add Portainer stack for JupyterLab; +1 more.
+- 23 Dec 2026: cleanup — security checks, duplicate code, tornado 6.5.8 -> 6.6.2 and soupsieve 3.0.4 -> 4.1.6 (CVEs), SHA-1 slug marked `usedforsecurity=False`, pytest/nbclient in the dev group with `uv run pytest -q`, pytest job added to CI, README test section.
